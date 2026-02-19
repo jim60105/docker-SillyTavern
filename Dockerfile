@@ -16,7 +16,8 @@ ARG UID
 # Create directories with correct permissions
 RUN install -d -m 775 -o $UID -g 0 /licenses && \
     install -d -m 775 -o $UID -g 0 /app && \
-    install -d -m 775 -o $UID -g 0 /app/data
+    install -d -m 775 -o $UID -g 0 /app/data && \
+    install -d -m 775 -o $UID -g 0 /app/public/scripts/extensions/third-party
 
 # Runtime dependencies
 RUN --mount=type=cache,id=apk-$TARGETARCH$TARGETVARIANT,sharing=locked,target=/var/cache/apk \
@@ -59,7 +60,7 @@ ENV GIT_CONFIG_VALUE_0="*"
 
 EXPOSE 8000
 
-VOLUME [ "/app/data" ]
+VOLUME [ "/app/data", "/app/public/scripts/extensions/third-party" ]
 
 # Use dumb-init as PID 1 to handle signals properly
 ENTRYPOINT [ "dumb-init", "--", "/app/docker/docker-entrypoint.sh" ]

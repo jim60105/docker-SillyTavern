@@ -1,7 +1,7 @@
 services:
   sillytavern:
     container_name: sillytavern
-    image: ghcr.io/jim60105/sillytavern:latest
+    # image: ghcr.io/jim60105/sillytavern:latest
     build:
       context: .
       dockerfile: ./Dockerfile
@@ -16,6 +16,7 @@ services:
       - "8000:8000"
     volumes:
       - data:/app/data
+      - third-party-extensions:/app/public/scripts/extensions/third-party
     restart: unless-stopped
 
   # Use this to reset the password for the default user
@@ -32,3 +33,4 @@ services:
 
 volumes:
   data:
+  third-party-extensions:

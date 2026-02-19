@@ -18,6 +18,8 @@ spec:
           volumeMounts:
             - mountPath: /app/data
               name: data
+            - mountPath: /app/public/scripts/extensions/third-party
+              name: third-party-extensions
           env:
             - name: PASSWORD
               value: {{ .Values.password }}
@@ -33,8 +35,13 @@ spec:
           volumeMounts:
             - mountPath: /app/data
               name: data
+            - mountPath: /app/public/scripts/extensions/third-party
+              name: third-party-extensions
           resources: {{- toYaml .Values.resources | nindent 12 }}
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: {{ include "sillytavern.fullname" . }}
+        - name: third-party-extensions
+          persistentVolumeClaim:
+            claimName: {{ include "sillytavern.fullname" . }}-third-party

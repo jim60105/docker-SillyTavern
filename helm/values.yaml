@@ -9,6 +9,12 @@ persistence:
   size: 200Mi
   storageClass: openebs-jiva-csi-default
 
+thirdPartyExtensions:
+  persistence:
+    accessMode: ReadWriteOnce
+    size: 100Mi
+    storageClass: openebs-jiva-csi-default
+
 ingress:
   host: tavern.domain.com
   annotations:
