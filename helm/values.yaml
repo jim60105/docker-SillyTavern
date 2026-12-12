@@ -7,13 +7,15 @@ persistence:
   enabled: true
   accessMode: ReadWriteOnce
   size: 200Mi
-  storageClass: openebs-jiva-csi-default
+  # StorageClass for the PVC. Empty uses the cluster default StorageClass.
+  storageClass: ""
 
 thirdPartyExtensions:
   persistence:
     accessMode: ReadWriteOnce
     size: 100Mi
-    storageClass: openebs-jiva-csi-default
+    # StorageClass for the PVC. Empty uses the cluster default StorageClass.
+    storageClass: ""
 
 ingress:
   host: tavern.domain.com

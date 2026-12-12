@@ -6,7 +6,9 @@ metadata:
 spec:
   accessModes:
     - {{ .Values.persistence.accessMode }}
-  storageClassName: {{ .Values.persistence.storageClass }}
+  {{- if .Values.persistence.storageClass }}
+  storageClassName: {{ .Values.persistence.storageClass | quote }}
+  {{- end }}
   resources:
     requests:
       storage: {{ .Values.persistence.size }}
@@ -19,7 +21,9 @@ metadata:
 spec:
   accessModes:
     - {{ .Values.thirdPartyExtensions.persistence.accessMode }}
-  storageClassName: {{ .Values.thirdPartyExtensions.persistence.storageClass }}
+  {{- if .Values.thirdPartyExtensions.persistence.storageClass }}
+  storageClassName: {{ .Values.thirdPartyExtensions.persistence.storageClass | quote }}
+  {{- end }}
   resources:
     requests:
       storage: {{ .Values.thirdPartyExtensions.persistence.size }}
